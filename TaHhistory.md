@@ -25,10 +25,10 @@ $columns = array(
 // datatable column index  => database column name
 	0 =>'Name', 
 	1 => 'Email',
-	2 => 'Mobile',
 	3 => 'Action',
 	4 => 'Date',
-	5 => 'Comment'
+	5 => 'Comment',
+	6 => 'Actor'
 );
 
 // getting total number records without any search
@@ -91,9 +91,9 @@ while( $row=mysql_fetch_array($query) ) {  // preparing an array
 	$nestedData[] = $cnt ;
 	$nestedData[] = $row["Name"];
     $nestedData[] = "<a id='{$row['id']}' class='distributedId' href='mailto:{$row['Email']}' style='color:black'>{$row['Email']}</a>"; // id use for report
-	$nestedData[] = $row["action"];
-	$nestedData[] = $row["date"];
-	$nestedData[] = strtoupper($row["comment"]);
+	$nestedData[] = ucwords($row["action"]);
+	$nestedData[] = date('d-m-Y',strtotime($row["date"]));
+	$nestedData[] = $row["comment"];
 	$nestedData[] = $row["actor"];
 	$cnt++;
 	$data[] = $nestedData;
