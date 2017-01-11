@@ -43,7 +43,7 @@ ajax/libs/jquery/1.5/jquery.min.js"></script>
 					"processing": true,
 					"serverSide": true,
 					"ajax":{
-						url :"ajax/TaHistory.php", // json datasource
+						url :"ajax/TaHistorySingle.php", // json datasource
 						type: "post",  // method  , by default get
 						error: function(){  // error handling
 							$(".employee-grid-error").html("");
@@ -64,7 +64,7 @@ ajax/libs/jquery/1.5/jquery.min.js"></script>
 					var v =$(this).val();  
 					dataTable.columns(i).search(v).draw();
 				} );
-				//dataTable.draw(); // force to draw datatable
+				dataTable.columns(0).search('<?=trim($_GET['mem'])?>').draw(); // force to draw datatable
 				$('#exceldnd').on( 'click', function () {   // for download  
 					var idArray = [];
 $('.distributedId').each(function () {
@@ -101,16 +101,16 @@ window.open(
                     <div class="row">
                         <div class="col-xs-12">
                             <div class="box">
-							<div class="box">
+							<!--<div class="box">
                                 <div class="box-header">
-                                    <h3 class="box-title">Advance Search</h3><a id='exceldnd' title='Download' href="javascript:void(0);" ><img src='img/excel.png'></a> <!-- id='exceldnd' add this to work -->
-                                </div><!-- /.box-header -->
+                                    <h3 class="box-title">Advance Search</h3><a id='exceldnd' title='Download' href="javascript:void(0);" ><img src='img/excel.png'></a> 
+                                </div>
                                 <div class="box-body">
                                     <table class="table table-bordered">
                                         <tbody>
 										<tr>
                                             <th>Name</th>
-                                            <th><input type="text" data-column="0"  class="search-input-text"></th>
+                                            <th><input type="text" data-column="0" value='abdul'  class="search-input-text"></th>
                                             <th>Email</th>
                                             <th><input type="text" data-column="1"  class="search-input-text"></th>
 											<th>Mobile</th>
@@ -118,8 +118,8 @@ window.open(
                                         </tr>
 										
                                     </tbody></table>
-                                </div><!-- /.box-body -->
-                            </div>
+                                </div>
+                            </div>-->
                                 <div class="box-body table-responsive">
 								<table id="employee-grid"  class="table table-bordered table-striped">
 					            
