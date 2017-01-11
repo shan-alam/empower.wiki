@@ -33,7 +33,11 @@ $columns = array(
 
 // getting total number records without any search
 $sql = "SELECT r.Email, r.id, r.Name, h.date as date, ac.name as action ";
-$sql.="FROM ta_member_history h INNER JOIN register r ON r.id=h.member_id LEFT JOIN ta_action ac ON h.action =  ac.id ORDER BY h.id DESC"; // for terminated only
+$sql.="FROM ta_member_history h INNER JOIN register r ON r.id=h.member_id LEFT JOIN ta_action ac ON h.action =  ac.id WHERE 1=1 ";
+if( !empty($requestData['columns'][0]['search']['value']) ){   //name
+	$sql.=" AND r.id = '".$requestData['columns'][0]['search']['value']."%' ";
+}
+$sql.=" ORDER BY h.id DESC"; // for terminated only
 $query=mysql_query($sql) or die("employee-grid-data.php: get employees");
 $totalData = mysql_num_rows($query);
 $totalFiltered = $totalData;  // when there is no search parameter then total number rows = total number filtered rows.
@@ -46,29 +50,9 @@ $sql.="FROM ta_member_history h INNER JOIN register r ON r.id=h.member_id LEFT J
 // getting records as per search parameters
 
 if( !empty($requestData['columns'][0]['search']['value']) ){   //name
-	$sql.=" AND r.Name LIKE '".$requestData['columns'][0]['search']['value']."%' ";
+	$sql.=" AND r.id = '".$requestData['columns'][0]['search']['value']."%' ";
 }
 
-if( !empty($requestData['columns'][1]['search']['value']) ){  
-	$sql.=" AND r.Email LIKE '".$requestData['columns'][1]['search']['value']."%' ";
-}
-if( !empty($requestData['columns'][2]['search']['value']) ){  
-	$sql.=" AND r.Mobile LIKE '".$requestData['columns'][2]['search']['value']."%' ";
-}
-if( !empty($requestData['columns'][3]['search']['value']) ){  
-	$sql.=" AND r.Country LIKE '".$requestData['columns'][3]['search']['value']."%' ";
-}
-if( !empty($requestData['columns'][4]['search']['value']) ){  
-	$sql.=" AND r.State LIKE '".$requestData['columns'][4]['search']['value']."%' ";
-}
-if( !empty($requestData['columns'][5]['search']['value']) ){  
-    // exploding laguage
-	$lang = explode(',',$requestData['columns'][5]['search']['value']);
-	foreach($lang as $ln){
-		$sql.=" AND r.Languages LIKE '%".$ln."%' ";
-	}
-	//$sql.=" AND Languages LIKE '%".$requestData['columns'][5]['search']['value']."%' ";
-}
 
 
 $query=mysql_query($sql) or die("employee-grid-data.php: get employees");
