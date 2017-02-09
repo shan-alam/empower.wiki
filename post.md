@@ -159,7 +159,10 @@ $(function(){
 <h6 style="font-family: -webkit-body;text-align: center;"> Your Posting has been forwarded to some<span style="color:red;">*</span>of the related Freelancers & Agencies!!!</h6>
 <a  class="close" href="../index.php">&times;</a>
 <h6 style="font-family: -webkit-body; text-align: center;">To get more no. of responses, Post your requirements again.</h6>
-<h6 style="font-family: -webkit-body; text-align: center;text-align: center;">To post another Job / Project, Kindly<a href="post.php?repeat=1"><span style="font-size:10px;"> CLICK HERE</span></a></h6>
+<h6 style="font-family: -webkit-body; text-align: center;text-align: center;">To post another Job / Project, Kindly <a href="post.php?repeat=1"><span style="
+    font-size: 12.5px;
+    font-weight: bold;
+"> CLICK HERE</span></a></h6>
 <h6 style="color:red;font-family: -webkit-body;text-align: center;font-size:12px;">* Your Queries has been posted to few related members randomly to avoid excess mails & calls.</h6>
 </div>
 </div>
@@ -266,7 +269,7 @@ if(isset($_GET['success'])){
                          </tr> 
                             <tr id="hide"> 
 							<td width="50%"style=" color: black;">
-                        &nbsp;Services <span class="star"style="color: red;">*</span><br><select class="inp-2" onchange="process(this.value);" data-validetta="required" style="width: 250px;    border: 1px solid rgb(108, 105, 105);box-shadow: 0px 0px 6px -1px  rgb(0, 0, 0);    height: 33px;
+                        &nbsp;Services <span class="star"style="color: red;">*</span><br><select class="inp-2" onchange="process(this.value);" data-validetta="required" <?php $brcolor='rgb(108, 105, 105)'; if(!empty($post)){$brcolor='#ff3200';}?> style="width: 250px; border: 1px solid <?=$brcolor?>;box-shadow: 0px 0px 6px -1px  rgb(0, 0, 0);    height: 33px;
     border-radius: 5px;"><option value="">select</option> 
 	<option value="Translation">Translation</option>
                                                 <?php
