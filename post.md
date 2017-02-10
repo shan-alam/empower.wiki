@@ -283,7 +283,7 @@ if(isset($_GET['success'])){
 </select>
     </td>
      <td width="50%"style=" color: black;">
-                        &nbsp; Source Language <span class="star"style="color:red;">*</span><br><select class="inp-2" style="width: 250px;  border: 1px solid rgb(108, 105, 105);box-shadow: 0px 0px 6px -1px  rgb(0, 0, 0);    height: 33px;
+                        &nbsp; Source Language <span class="star"style="color:red;">*</span><br><select class="inp-2" <?php $brcolor='rgb(108, 105, 105)'; if(!empty($post)){$brcolor='#ff3200';}?> style="width: 250px;  border: 1px solid <?=$brcolor?>;box-shadow: 0px 0px 6px -1px  rgb(0, 0, 0);    height: 33px;
     border-radius: 5px;"> <option value="">Select</option>
   <?php
                                                 $lng = $con->fetch('languages order by languages asc');
@@ -294,8 +294,8 @@ if(isset($_GET['success'])){
   </select></td>
     
    <td width="50%"style=" color: black;">
-                        &nbsp; Target Language <span class="star"style="color:red;">*</span><span style="color:red;font-size:11px;" >(if applicable)</span><br><select class="inp-2" style="width: 250px;    
-                        border: 1px solid rgb(108, 105, 105);box-shadow: 0px 0px 6px -1px  rgb(0, 0, 0);  height: 33px;
+                        &nbsp; Target Language <span class="star"style="color:red;">*</span><span style="color:red;font-size:11px;" >(if applicable)</span><br><select class="inp-2" <?php $brcolor='rgb(108, 105, 105)'; if(!empty($post)){$brcolor='#ff3200';}?> style="width: 250px;    
+                        border: 1px solid <?=$brcolor?>;box-shadow: 0px 0px 6px -1px  rgb(0, 0, 0);  height: 33px;
     border-radius: 5px;"> <option value="">Select</option>
   <?php
                                                 $lng = $con->fetch('languages');
