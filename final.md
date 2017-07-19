@@ -31,13 +31,13 @@ if(isset($_POST['udf4'])){
 	$con->del('temp_premium','user_id',$_SESSION['UserId']);
 	$detail.="Premium Package | ";
 	
-	$check = mysql_fetch_array(mysql_query("SELECT id FROM ta_user_services WHERE mem_id='{$_SESSION['id']}' AND service_type='Banner' AND category='{$pr['service']}' 
+	$check = mysql_fetch_array(mysql_query("SELECT id FROM ta_user_services WHERE mem_id='{$_SESSION['id']}' AND service_type='Premium' AND category='{$pr['service']}' 
 	AND language='{$pr['language']}' AND country='{$pr['country']}' AND state='{$pr['state']}' AND sub_type='{$pr['type']}'"));
 	if(empty($check)){ // insert data
-	$qr = "('{$_SESSION['id']}','{$res['Email']}','Banner','','Yearly','{$pr['country']}','{$pr['state']}','{$pr['service']}','{$pr['language']}',NOW(),NOW() + INTERVAL 1 YEAR,'$status')";
+	$qr = "('{$_SESSION['id']}','{$res['Email']}','Premium','','Yearly','{$pr['country']}','{$pr['state']}','{$pr['service']}','{$pr['language']}',NOW(),NOW() + INTERVAL 1 YEAR,'$status')";
 	mysql_query($query.$qr);
 	}else{
-	mysql_query("UPDATE ta_user_services SET start_date=now(),end_date=NOW() + INTERVAL 1 YEAR,status='$status' WHERE mem_id='{$_SESSION['id']}' AND service_type='Banner' AND category='{$pr['service']}' 
+	mysql_query("UPDATE ta_user_services SET start_date=now(),end_date=NOW() + INTERVAL 1 YEAR,status='$status' WHERE mem_id='{$_SESSION['id']}' AND service_type='Premium' AND category='{$pr['service']}' 
 	AND language='{$pr['language']}' AND country='{$pr['country']}' AND state='{$pr['state']}' AND sub_type='{$pr['type']}'");
 	}
 	
@@ -55,12 +55,12 @@ if($_POST['udf5']=='Yearly'){
     mysql_query($sql);
 	$detail.="Combo Package | ";
 	
-	$check = mysql_fetch_array(mysql_query("SELECT id FROM ta_user_services WHERE mem_id='{$_SESSION['id']}' AND service_type='General Package'"));
+	$check = mysql_fetch_array(mysql_query("SELECT id FROM ta_user_services WHERE mem_id='{$_SESSION['id']}' AND service_type='General'"));
 	if(empty($check)){ // insert data
-	  $qr = "('{$_SESSION['id']}','{$res['Email']}','General Package','','{$_POST['udf5']}','','','','',NOW(),$p_end,'$status')";
+	  $qr = "('{$_SESSION['id']}','{$res['Email']}','General','','{$_POST['udf5']}','','','','',NOW(),$p_end,'$status')";
 	  mysql_query($query.$qr);
 	}else{
-	  mysql_query("UPDATE ta_user_services SET start_date=now(),end_date=$p_end,status='$status' WHERE mem_id='{$_SESSION['id']}' AND service_type='General Package'");
+	  mysql_query("UPDATE ta_user_services SET start_date=now(),end_date=$p_end,status='$status' WHERE mem_id='{$_SESSION['id']}' AND service_type='General'");
 	}
 }
 }
