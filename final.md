@@ -100,6 +100,10 @@ if(isset($_POST['udf3'])){
 if($txnid != ''){
 	$tvalue="VALUES ('','{$res['id']}','$txnid',\"$detail\",'$amount',now())";
 		$con->insert('transaction',$tvalue);
+		
+	$tvalue="VALUES ('{$res['id']}','3','{$res['id']}',\"$detail\",now())";
+		$con->insert('ta_member_history',$tvalue);
+		
 		include 'service_mail.php';
 }         
 
