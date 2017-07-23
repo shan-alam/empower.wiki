@@ -134,6 +134,15 @@ margin-left: -50%;
     if($res['EmailStatus']!=1){
         $ver="<a href='../mail/reg-confirm.php?email={$res['Email']} &chk=1' style='float:right;margin-top: 18.5%;color: red;margin-right: 5%;'>Verify now</a>";
     }
+	
+	// for promotion and share
+	$promotion = "<p style='font-size:13px;color:#005b8a;' class='w3-border w3-padding-large w3-padding-32 w3-center'>
+	   <a href='packageDetails.php'>Click here </a>to get MAJORITY Business lead on rolling basis among other similar members! You can opt for premium package to get maximum Business Leads!
+	   </p>";
+	$share = "<p class='w3-border w3-padding-large w3-padding-32 w3-center'>
+	  <span style='color:#005b8a;font-size:13px;'>Share your profile by sharing this link to social media</span>
+	  <input style='width:100%;font-size: 13px;' disabled id='share_profile' value='http://localhost/shahnawaz/dummyProject'>
+	  </p>";
     ?>
 <div class="w3-top">
   <div class="w3-bar w3-theme w3-top w3-left-align w3-large">
