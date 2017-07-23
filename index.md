@@ -326,9 +326,7 @@ include "include/menu.php"; ?>
     <div class="w3-third w3-container">
 	   <marquee style="color:#2196f3;"><?=$res['TagLine']?></marquee>
 	   <!--<p style='font-size:13px;color:#005b8a;'><a href='packageDetails.php'>Click here </a>to get MAJORITY Business lead on rolling basis among other similar members! You can opt for premium package to get maximum Business Leads!</p>-->
-	   <p style='font-size:13px;color:#005b8a;' class="w3-border w3-padding-large w3-padding-32 w3-center">
-	   <a href='packageDetails.php'>Click here </a>to get MAJORITY Business lead on rolling basis among other similar members! You can opt for premium package to get maximum Business Leads!
-	   </p>
+	   <?=$share?>
     </div>
   </div>
   <?php } ?>
@@ -365,10 +363,13 @@ include "include/menu.php"; ?>
 	</table>
 	</div>
     <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">
-	  <span>Share your profile by sharing this link to social media</span>
-	  <input style="width:100%;font-size: 13px;" disabled id='share_profile' value="http://localhost/shahnawaz/dummyProject">
-	  </p>
+      <?php
+	   if($res['UserType']=='Company'){
+	     echo $promotion;
+	   }else{
+	     echo $share;
+	   }
+	  ?>
       <!--<p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>-->
     </div>
   </div>
