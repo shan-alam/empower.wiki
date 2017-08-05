@@ -103,6 +103,9 @@ It’s a community-- a group of language professionals that includes translators
     box-shadow: 1px 1px 3px #1D3871;
     cursor: pointer;
    }
+   .reg-err{
+    border:1px solid red !important;
+   }
    </style>
 
   <!-- Head Libs -->
@@ -185,6 +188,10 @@ $(document).ready(function(){
 	setProgress(current);
  
 	// Next button click action
+	function validateEmail(email) {
+		var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+		return re.test(email);
+    }
 	btnnext.click(function(){
 		
 				// start step 1 validation
@@ -196,35 +203,44 @@ $(document).ready(function(){
 		var addr1 = $('#addr1').val().trim();
 		var country = $('#country').val().trim();
 		var state = $('#state').val().trim();
-		if(name==''){
+		if(name==' '){
+			$('#firstname').addClass('reg-err').focus();
+			//$('#firstname').focus();
 			alert('Please Enter Your Name');
 			return;
 		}
-		if(email==''){
-			alert('Please Enter Your Email');
+		if(email=='' || !validateEmail(email)){
+			$('#email').addClass('reg-err').focus();
+			alert('Please Enter Valid Email');
 			return;
 		}
 		if(mobile==''){
+			$('#mobile').addClass('reg-err').focus();
 			alert('Please Enter Your Mobile Number');
 			return;
 		}
 		if(pass==''){
+			$('#password').addClass('reg-err').focus();
 			alert('Please Enter Your Pssword');
 			return;
 		}
 		if(pass != pass1){
+			$('#password_repeat').addClass('reg-err').focus();
 			alert('Password mismatch');
 			return;
 		}
 		if(addr1==''){
+			$('#addr1').addClass('reg-err').focus();
 			alert('Please Enter Your Address');
 			return;
 		}
 		if(country==''){
+			$('#country').addClass('reg-err').focus();
 			alert('Please Select Your Country');
 			return;
 		}
 		if(state==''){
+			$('#state').addClass('reg-err').focus();
 			alert('Please Select Your State');
 			return;
 		}
@@ -256,6 +272,7 @@ $(document).ready(function(){
  
 	// Submit button click
 	btnsubmit.click(function(){
+	type = $("input[name='type']:checked").val();
 	agree = $("input[name='agree']:checked").val();
 	if(agree=='yes'){
 		var services = []; var s=0;
@@ -272,6 +289,14 @@ $(document).ready(function(){
 		l=0;
 		services = services.toString();
 		languages = languages.toString();
+		if(type=='Company'){
+		 var company = $('#company').val().trim();
+		 if(company==''){
+			$('#company').addClass('reg-err').focus();
+			alert('Please Enter Your Company Name');
+			return;
+			}
+		}
 		if(services==''){
 		  alert('Kindly Select Services');
 		  return;
@@ -333,6 +358,10 @@ function getState(cntr,state){
 		}
 	}
 	
+}
+
+function removeErr(e){
+$(e).removeClass('reg-err');
 }
 
 // to allow number only
@@ -455,23 +484,23 @@ $(document).ready(function() {
 				<form autocomplete="off" id='regform' method="POST" class="form" action="">
 					<div class="step">
 					<p>
-                            <input type="text" id="firstname" value="<?=$_fname?>" name="_fname" placeholder="First Name" class="radius mini" />
+                            <input type="text" id="firstname" value="<?=$_fname?>" name="_fname" placeholder="First Name" class="radius mini" onkeyup="removeErr(this);" />
                             &nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="lastname" value="<?=$_lname?>" name="_lname" placeholder="Last Name" class="radius mini"/>
                         </p>
                         <p>
-                            <input type="text" id="email" value="<?=$_email?>" name="_email" placeholder="Your Email" class="radius mini" />
-							&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="mobile" value="<?=$_mob?>" name="_mob" placeholder="Your Mobile" class="radius mini numeric" />
+                            <input type="text" id="email" value="<?=$_email?>" name="_email" placeholder="Your Email" class="radius mini" onkeyup="removeErr(this);"/>
+							&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="mobile" value="<?=$_mob?>" name="_mob" placeholder="Your Mobile" class="radius mini numeric" onkeyup="removeErr(this);"/>
                         </p>
                         <p>
-                            <input type="password" id="password" name="_pass" placeholder="Enter Password Minimum 6 Character" class="radius mini" />
-							 &nbsp;&nbsp;&nbsp;&nbsp;<input type="password" id="password_repeat" name="_pass1" placeholder="Re Enter Password" class="radius mini" />
+                            <input type="password" id="password" name="_pass" placeholder="Enter Password Minimum 6 Character" class="radius mini" onkeyup="removeErr(this);"/>
+							 &nbsp;&nbsp;&nbsp;&nbsp;<input type="password" id="password_repeat" name="_pass1" placeholder="Re Enter Password" class="radius mini" onkeyup="removeErr(this);"/>
                         </p>
 						<p>
                             <input type="text" id="addr1" value="<?=$_addr1?>" name="_addr1" placeholder="Address Line 1" class="radius mini" />
-							&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="addr2" value="<?=$_addr2?>" name="_addr2" placeholder="Address Line 2" class="radius mini" />
+							&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="addr2" value="<?=$_addr2?>" name="_addr2" placeholder="Address Line 2" class="radius mini" onkeyup="removeErr(this);"/>
                         </p>
 						<p>
-                            <select name='_country' id='country' class="radius mini select" onChange="getState(this.value,'');">
+                            <select name='_country' id='country' class="radius mini select" onChange="getState(this.value,'');" onkeyup="removeErr(this);">
 							<option value=''>Select Country</option>
 							<?php
 								$country = $con->fetch('ta_country');
@@ -481,7 +510,7 @@ $(document).ready(function() {
 							?>
 							</select>
 							&nbsp;&nbsp;&nbsp;&nbsp;
-							<select name='_state' id='state' class="radius mini select">
+							<select name='_state' id='state' class="radius mini select" onkeyup="removeErr(this);">
 							<option value=''>Select State</option>
 							</select>
                         </p>
@@ -495,7 +524,7 @@ $(document).ready(function() {
 					<label for="radio5" style="color:white;font-size: 13px;" class="css-label radGroup2">Company</label>
 					</p>
 					<p>
-                            <input type="text" id="company" value="<?=$_company?>" name="_company" style="padding: 5px 9px;margin-top: 0px;display:none;" placeholder="Your Company Name" class="radius" />
+                            <input type="text" id="company" value="<?=$_company?>" name="_company" style="padding: 5px 9px;margin-top: 0px;display:none;" placeholder="Your Company Name" class="radius" onkeyup="removeErr(this);"/>
                         </p>
 					<div style="height:186px;">
 					<p style="color: white;font-weight:bold;">Select Services</p>
