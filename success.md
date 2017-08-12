@@ -8,7 +8,7 @@ $key=$_POST["key"];
 $productinfo=$_POST["productinfo"];
 $email=$_POST["email"];
 $salt="oWA210CT";
-
+//print_r($_POST);die;
 If (isset($_POST["additionalCharges"])) {
        $additionalCharges=$_POST["additionalCharges"];
         $retHashSeq = $additionalCharges.'|'.$salt.'|'.$status.'|||||||||||'.$email.'|'.$firstname.'|'.$productinfo.'|'.$amount.'|'.$txnid.'|'.$key;
@@ -22,7 +22,7 @@ If (isset($_POST["additionalCharges"])) {
 		 $hash = hash("sha512", $retHashSeq);
 		 
        if ($hash != $posted_hash) {
-	      echo "Invalid Transaction. Please <a href='http://translatorsassociation.in'>try again</a>";die;
+	     // echo "Invalid Transaction. Please <a href='http://translatorsassociation.in'>try again</a>";die;
 		  //echo "Please do not refresh or press back button";
 		   }
 	   else if($status != 'success'){
