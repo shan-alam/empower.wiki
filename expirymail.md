@@ -1,10 +1,14 @@
 <?php
-//include 'lib/DBConfig.php';
-//$con=new DBConfig();
-$con=mysql_connect('localhost','ta1','Buoyant.com');
-mysql_select_db('buoyant',$con);
-function getEmail($table, $condition){ // get email according to expiry date.
-    $sql="Select Email FROM $table WHERE $condition";
+define("INC",$_SERVER['DOCUMENT_ROOT']);
+require INC.'/sendgrid/vendor/autoload.php';
+require INC.'/sendgrid/lib/SendGrid.php';
+require INC.'/lib/DBConfig.php';
+$con=new DBConfig();
+$sendgrid = new SendGrid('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');
+//$con=mysql_connect('localhost','ta1','Buoyant.com');
+//mysql_select_db('buoyant',$con);
+function getEmail($table, $condition,$colomn='Email'){ // get email according to expiry date.
+    $sql="Select $colomn FROM $table WHERE $condition";
     $res=  mysql_query($sql);
     $get=array();
 while ($row = mysql_fetch_assoc($res)) {
@@ -172,100 +176,155 @@ Inter-Portal Advertisement | Database Access | Announcement Boards &amp; many mo
 }
 //Mail 3 day before expiry
 $subject='Service Information';
-$banner = getEmail('register', 'BannerEnd = curdate() + INTERVAL 3 DAY');
-$gpackage = getEmail('register', 'PackageEnd = curdate() + INTERVAL 3 DAY');
-$premium = getEmail('user_premium', 'EndDate = curdate() + INTERVAL 3 DAY');
+$banner = getEmail('ta_user_services', "service_type='Banner' AND end_date = curdate() + INTERVAL 3 DAY",'email');
+$gpackage = getEmail('ta_user_services', "service_type='General' AND end_date = curdate() + INTERVAL 3 DAY",'email');
+$premium = getEmail('ta_user_services', "service_type='Premium' AND end_date = curdate() + INTERVAL 3 DAY",'email');
+$tender = getEmail('ta_user_services', "service_type='Tender' AND end_date = curdate() + INTERVAL 3 DAY",'email');
 
 $b_msg=  formateMail("Your Banner Service will expire in 3 days<br>Renew your services to continue.");
 $gp_msg = formateMail("Your General Package will expire in 3 days<br>Renew your services to continue.");
 $pr_msg = formateMail("Your premium package will expire in 3 days<br>Renew your services to continue.");
+$tr_msg = formateMail("Your tender package will expire in 3 days<br>Renew your services to continue.");
 
 // Mail for expire services
-$banner_end = getEmail('register', 'BannerEnd = curdate()');
-$gpackage_end = getEmail('register', 'PackageEnd = curdate()');
+$banner_end = getEmail('ta_user_services', "service_type='Banner' AND end_date = curdate()",'email');
+$gpackage_end = getEmail('ta_user_services', "service_type='General' AND end_date = curdate()",'email');
+$ppackage_end = getEmail('ta_user_services', "service_type='Premium' AND end_date = curdate()",'email');
+$tpackage_end = getEmail('ta_user_services', "service_type='Tender' AND end_date = curdate()",'email');
 
-$b_msgend =  formateMail("Your premium package is expired.<br/><a href='http://translatorsassociation.in/user-profile/profile/package-details.php'>Click here</a> to start your banner  service.");
-$gp_msgend = formateMail("Your general package is expired.<br/><a href='http://translatorsassociation.in/user-profile/profile/package-details.php'>Click here</a> to start your package account.");
-$pr_msgend = formateMail("Your premium package is expired.<br/><a href='http://translatorsassociation.in/user-profile/profile/package-details.php'>Click here</a> to start your premium package account.");
-// warning for payment
-$mwarning=getEmail('register', "Listing = 'Paid User' AND PaymentStatus = '0'");
-foreach($mwarning as $mw){
-	$sql="Select email FROM warning WHERE email='$mw'";
-    $res=  mysql_fetch_assoc(mysql_query($sql));
-	if($res['email'] == ''){
-		mysql_query("INSERT INTO warning (id,email,date) VALUES ('','$mw',now())");
-	}
-	
-}
+$b_msgend =  formateMail("Your premium package is expired.<br/><a href='http://translatorsassociation.in/newProfile/getPackage.php'>Click here</a> to start your banner  service.");
+$gp_msgend = formateMail("Your general package is expired.<br/><a href='http://translatorsassociation.in/newProfile/getPackage.php''>Click here</a> to start your package account.");
+$pr_msgend = formateMail("Your premium package is expired.<br/><a href='http://translatorsassociation.in/newProfile/getPackage.php'>Click here</a> to start your premium package account.");
+$tr_msgend = formateMail("Your tender package is expired.<br/><a href='http://translatorsassociation.in/newProfile/getPackage.php'>Click here</a> to start your tender package account.");
+
 // for testing
 //mysql_query("INSERT INTO warning (id,email,date) VALUES ('','testing',now())");
-$ewarn = getEmail('warning',"date = curdate() - INTERVAL 3 DAY");
-$ewend = getEmail('warning',"date = curdate() - INTERVAL 6 DAY");
-$ew_msgwr = formateMail("Dear Member, ​We have not received the payment yet for the selected Services. Please make the payment to Activate your services. Else your membership type will be auto-converted to FREE within 3-4 working days..<br/><a href='http://translatorsassociation.in/user-profile/profile/package-details.php'>Click here</a> to login your profile.");
-$ew_msgend = formateMail("Your account is changed tp Free Membership.<br/><a href='http://translatorsassociation.in/user-profile/profile/package-details.php'>Click here</a> to login your profile.");
 $headers  = 'MIME-Version: 1.0' . "\r\n";
 $headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
 $headers .= 'From: info@translatorsassociations.com' . "\r\n";
 if(!empty($banner)){
      foreach($banner as $b){
-mail($b, $subject, $b_msg, $headers); //mail for banner.
+	$emails = new SendGrid\Email();  // multiple name will not display in to.
+    $emails
+			->addTo($b)
+			->setFrom('info@translatorsassociation.in')
+			->setFromName('TranslatorsAssociation.in')
+			->setSubject($subject)
+			->setText('Confirmation')
+			->setHtml($b_msg);
+	$sendgrid->send($emails);
+//mail($b, $subject, $b_msg, $headers); //mail for banner.
 }
 }
 if(!empty($gpackage)){
      foreach($gpackage as $gp){
-mail($gp, $subject, $gp_msg, $headers); //for general package
+	 $emails = new SendGrid\Email();  // multiple name will not display in to.
+    $emails
+			->addTo($gp)
+			->setFrom('info@translatorsassociation.in')
+			->setFromName('TranslatorsAssociation.in')
+			->setSubject($subject)
+			->setText('Confirmation')
+			->setHtml($gp_msg);
+	$sendgrid->send($emails);
+//mail($gp, $subject, $gp_msg, $headers); //for general package
 }
 }
 if(!empty($premium)){
     foreach($premium as $p){
-mail($p, $subject, $pr_msg, $headers); //for premium package.
+	$emails = new SendGrid\Email();  // multiple name will not display in to.
+    $emails
+			->addTo($p)
+			->setFrom('info@translatorsassociation.in')
+			->setFromName('TranslatorsAssociation.in')
+			->setSubject($subject)
+			->setText('Confirmation')
+			->setHtml($pr_msg);
+	$sendgrid->send($emails);
+//mail($p, $subject, $pr_msg, $headers); //for premium package.
+}
+}
+if(!empty($tender)){
+    foreach($tender as $t){
+	$emails = new SendGrid\Email();  // multiple name will not display in to.
+    $emails
+			->addTo($t)
+			->setFrom('info@translatorsassociation.in')
+			->setFromName('TranslatorsAssociation.in')
+			->setSubject($subject)
+			->setText('Confirmation')
+			->setHtml($tr_msg);
+	$sendgrid->send($emails);
+//mail($t, $subject, $tr_msg, $headers); //for tender package.
 }
 }
 
 if(!empty($banner_end)){
     foreach($banner_end as $be){
-        mysql_query("UPDATE register SET BannerService = 0 WHERE Email='$be'");
-        mail($be, $subject, $b_msgend, $headers); //mail for banner expire.  
+        mysql_query("UPDATE ta_user_services SET status = 0 WHERE email='$be' AND service_type='Banner'");
+		$emails = new SendGrid\Email();  // multiple name will not display in to.
+    $emails
+			->addTo($be)
+			->setFrom('info@translatorsassociation.in')
+			->setFromName('TranslatorsAssociation.in')
+			->setSubject($subject)
+			->setText('Confirmation')
+			->setHtml($b_msgend);
+	$sendgrid->send($emails);
+       // mail($be, $subject, $b_msgend, $headers); //mail for banner expire.  
     }
 
 }
 if(!empty($gpackage_end)){
     foreach($gpackage_end as $ge){
-        mysql_query("UPDATE register SET PaymentStatus = 0 WHERE Email='$ge'");
-mail($ge, $subject, $gp_msgend, $headers); //for general package expire
+        mysql_query("UPDATE ta_user_services SET status = 0 WHERE email='$ge' AND service_type='General'");
+		$emails = new SendGrid\Email();  // multiple name will not display in to.
+    $emails
+			->addTo($ge)
+			->setFrom('info@translatorsassociation.in')
+			->setFromName('TranslatorsAssociation.in')
+			->setSubject($subject)
+			->setText('Confirmation')
+			->setHtml($gp_msgend);
+	$sendgrid->send($emails);
+//mail($ge, $subject, $gp_msgend, $headers); //for general package expire
+    }
+}
+if(!empty($ppackage_end)){
+    foreach($ppackage_end as $pe){
+        mysql_query("UPDATE ta_user_services SET status = 0 WHERE email='$pe' AND service_type='Premium'");
+		$emails = new SendGrid\Email();  // multiple name will not display in to.
+    $emails
+			->addTo($pe)
+			->setFrom('info@translatorsassociation.in')
+			->setFromName('TranslatorsAssociation.in')
+			->setSubject($subject)
+			->setText('Confirmation')
+			->setHtml($pr_msgend);
+	$sendgrid->send($emails);
+//mail($ge, $subject, $pr_msgend, $headers); //for premium package expire
+    }
+}
+if(!empty($tpackage_end)){
+    foreach($tpackage_end as $te){
+        mysql_query("UPDATE ta_user_services SET status = 0 WHERE email='$te' AND service_type='Tender'");
+		$emails = new SendGrid\Email();  // multiple name will not display in to.
+    $emails
+			->addTo($te)
+			->setFrom('info@translatorsassociation.in')
+			->setFromName('TranslatorsAssociation.in')
+			->setSubject($subject)
+			->setText('Confirmation')
+			->setHtml($tr_msgend);
+	$sendgrid->send($emails);
+//mail($ge, $subject, $tr_msgend, $headers); //for tender package expire
     }
 }
 
-// get id and email for Premium End
-$pr_end=  mysql_query("SELECT Email, id FROM user_premium WHERE EndDate = curdate()");
-while ($pe=  mysql_fetch_assoc($pr_end)){
-        echo "<br>Pend{$pe['Email']}".$pe['id'];
-        mysql_query("UPDATE user_premium SET PaymentStatus = 0, Status = 0 WHERE id='{$pe['id']}'");
-mail($pe['Email'], $subject, $pr_msgend, $headers); //for premium package expire.
-}
-
-//mail for payment warning
-if(!empty($ewarn)){
-    foreach($ewarn as $e){
-mail($e, $subject, $ew_msgwr, $headers); //for general package expire
-
-    }
-}
-mail('shahnawazalam.790@gmail.com', $subject, $ew_msgwr, $headers);
-//mail for membership change
-if(!empty($ewend)){
-    foreach($ewend as $e){
-		 mysql_query("UPDATE register SET Listing = 'Free Listing' WHERE Email='$e'");
-        mysql_query("DELETE FROM warning WHERE Email='$e'");
-mail($e, $subject, $ew_msgend, $headers); //for general package expire
-    }
-}
-// get id and email for Premium End
-$pr_end=  mysql_query("SELECT Email, id FROM user_premium WHERE EndDate = curdate()");
 
 
-// to delete premium package after 7 days of expiration.
-mysql_query("DELETE FROM user_premium WHERE EndDate = curdate() - INTERVAL 7 DAY");
+//mail('shahnawazalam.790@gmail.com', $subject, $ew_msgwr, $headers);
+
 
 mysql_query("INSERT INTO action_log (action_name,status) VALUES ('Auto Job','SUCCESS')");
 ?>
