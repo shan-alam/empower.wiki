@@ -197,11 +197,7 @@ $gp_msgend = formateMail("Your general package is expired.<br/><a href='http://t
 $pr_msgend = formateMail("Your premium package is expired.<br/><a href='http://translatorsassociation.in/newProfile/getPackage.php'>Click here</a> to start your premium package account.");
 $tr_msgend = formateMail("Your tender package is expired.<br/><a href='http://translatorsassociation.in/newProfile/getPackage.php'>Click here</a> to start your tender package account.");
 
-// for testing
-//mysql_query("INSERT INTO warning (id,email,date) VALUES ('','testing',now())");
-$headers  = 'MIME-Version: 1.0' . "\r\n";
-$headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
-$headers .= 'From: info@translatorsassociations.com' . "\r\n";
+
 if(!empty($banner)){
      foreach($banner as $b){
 	$emails = new SendGrid\Email();  // multiple name will not display in to.
@@ -321,7 +317,15 @@ if(!empty($tpackage_end)){
     }
 }
 
-
+$emails = new SendGrid\Email();  // for testing.
+    $emails
+			->addTo('shahnawazalam.790@gmail.com')
+			->setFrom('info@translatorsassociation.in')
+			->setFromName('TranslatorsAssociation.in')
+			->setSubject($subject)
+			->setText('Confirmation')
+			->setHtml($gp_msgend);
+	$sendgrid->send($emails);
 
 //mail('shahnawazalam.790@gmail.com', $subject, $ew_msgwr, $headers);
 
