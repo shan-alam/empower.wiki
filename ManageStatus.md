@@ -64,7 +64,7 @@ function populateData(){
         
         <!-- header logo: style can be found in header.less -->
 <?php include 'include/header.php';
-error_reporting(0);
+//error_reporting(0);
 if(isset($_POST['m_id'])){
  $id = $_POST['m_id'];
  $service = $_POST['service'];
@@ -75,26 +75,28 @@ if(isset($_POST['m_id'])){
  $service_id = $_POST['service_id'];
  $actor=$_SESSION['UserA_id'];
  
- if($start_date == '' || $end_date=='')echo "<script>alert('Enter Start & End Date');window.location='manage_status.php';</script>";die;
- if($service == '' || $status=='')echo "<script>alert('Something went wrong');window.location='manage_status.php';</script>";die;
+ if($start_date == '' || $end_date==''){ echo "<script>alert('Enter Start & End Date');window.location='manage_status.php';</script>";die();}
+ if($service == '' || $status==''){echo "<script>alert('Something went wrong');window.location='manage_status.php';</script>";die();}
  
  if($status == 1){
 	if($service_id == 0){
-		$query = "INSERT INTO ta_user_services(mem_id,service_type,category,start_date,end_date,extend_days) VALUES()";
+	    $mem_email = mysql_fetch_assoc(mysql_query("SELECT Email FROM register where id = '$id'"));
+		$query = "INSERT INTO ta_user_services(mem_id,email,service_type,start_date,end_date,extend_days,status) VALUES('$id','{$mem_email['Email']}','$service','$start_date','$end_date','$extend_days',1)";
 	}else{
-		
+		$query = "UPDATE ta_user_services SET start_date='$start_date',end_date='$end_date',extend_days='$extend_days',status=1 WHERE mem_id='$id' AND service_type='$service'";
 	}
- }
- 
- $query = "UPDATE register SET Listing='$type',PackageEnd='$date',PaymentStatus='$payment' WHERE id=$id";
- $res = mysql_query($query);
- $comment = 'Change in service $service';
- mysql_query("INSERT INTO ta_member_history (member_id,action,actor,comment,date) VALUES($id,3,$actor,'$comment',now())");
- if($res){
-  echo "<script>alert('Status has been updated successfully');
-        window.location='manage_status.php';
-        </script>";
- }
+	if(mysql_query($query)){
+	 $res = mysql_query("UPDATE register SET Listing='Paid User' WHERE id=$id");
+	 $comment = "Change in service $service";
+	 mysql_query("INSERT INTO ta_member_history (member_id,action,actor,comment,date) VALUES($id,3,$actor,'$comment',now())");
+	 if($res){
+	  echo "<script>alert('Status has been updated successfully');
+			window.location='manage_status.php';
+			</script>";
+	 }
+  }
+}
+
 }
 $menu="adduser";
 ?>
