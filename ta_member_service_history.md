@@ -1,0 +1,17 @@
+CREATE TABLE `ta_user_services_history` (
+  `id` int(11) NOT NULL,
+  `mem_id` int(11) DEFAULT NULL,
+  `email` varchar(45) DEFAULT NULL,
+  `service_type` varchar(45) DEFAULT NULL,
+  `sub_type` varchar(45) DEFAULT NULL,
+  `duration` varchar(45) DEFAULT NULL,
+  `country` varchar(45) DEFAULT NULL,
+  `state` varchar(45) DEFAULT NULL,
+  `category` varchar(45) DEFAULT NULL,
+  `language` varchar(45) DEFAULT NULL,
+  `start_date` datetime DEFAULT NULL,
+  `end_date` datetime DEFAULT NULL,
+  `extend_days` int(10) DEFAULT '0',
+  `status` int(11) DEFAULT NULL,
+  `created_date` datetime DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
